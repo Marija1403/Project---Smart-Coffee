@@ -1,0 +1,141 @@
+.coffee-card {
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+.coffee-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: scale(1.02);
+  transition: all 0.2s ease-in-out;
+}
+button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: #6f4e37;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #8b5e3c;
+}
+/* Style the orders list */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+
+li {
+  padding: 6px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 16px;
+}
+
+/* Style the total price */
+p strong {
+  font-size: 18px;
+  color: #6f4e37;
+}
+
+/* Add spacing between sections */
+hr {
+  margin: 24px 0;
+  border: none;
+  border-top: 1px solid #ccc;
+}
+.orders-container {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff8f0;
+}
+
+.orders-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+
+.orders-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 16px;
+}
+
+.total-price {
+  font-size: 18px;
+  color: #6f4e37;
+  margin-top: 12px;
+}
+.orders-container {
+  background-color: #ffdddd;
+}
+.orders-container {
+  border: 2px dashed #f06a37;
+  background-color: #ffe4d1;
+}
+.menu-section,
+.cart-section {
+  padding: 24px;
+  background-color: #fefefe;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+}
+
+.description {
+  font-style: italic;
+  color: #555;
+}
+
+.price {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.orders-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+
+.orders-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 16px;
+}
+
+.total-price {
+  font-size: 18px;
+  color: #6f4e37;
+  margin-top: 12px;
+}
+
+button {
+  margin-top: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #6f4e37;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button:hover {
+  background-color: #8b5e3c;
+}
+.orders-container {
+  background-color: #ffe4d1;
+  border: 3px dashed #f06a37;
+  padding: 20px;
+  margin-top: 24px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}

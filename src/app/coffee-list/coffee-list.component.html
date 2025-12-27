@@ -1,0 +1,31 @@
+<section class="menu-section">
+  <h1>☕ SmartCoffee Menu</h1>
+  <div *ngFor="let coffee of coffees" class="coffee-card">
+    <h2>{{ coffee.name }}</h2>
+    <p class="description">{{ coffee.description }}</p>
+    <p class="price"><strong>Price:</strong> €{{ coffee.price }}</p>
+    <button (click)="orderCoffee(coffee)">Order</button>
+  </div>
+</section>
+
+<hr />
+
+<section class="cart-section">
+  <h2>🛒 Orders</h2>
+  <ul class="orders-list">
+    <li *ngFor="let order of orders">
+      {{ order.name }} – €{{ order.price }} × {{ order.quantity }} = €{{ order.price * order.quantity }}
+    </li>
+  </ul>
+
+  <p class="total-price"><strong>Total:</strong> €{{ totalPrice }}</p>
+  <button (click)="clearOrders()">Clear Cart</button>
+</section>
+
+
+
+
+
+
+
+
