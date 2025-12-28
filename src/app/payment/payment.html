@@ -1,1 +1,22 @@
-<p>payment works!</p>
+<section class="payment">
+	<div class="items">
+		<h2>Order Summary</h2>
+		<div *ngIf="items.length===0" class="empty">Your cart is empty.</div>
+		<div *ngFor="let it of items" class="item-row">
+			<div class="item-meta">
+				<img [src]="it.imageUrl" alt="{{it.name}}" />
+				<div>
+					<div><strong>{{ it.name }}</strong></div>
+					<div style="color:#666">€{{ it.price }} × {{ it.quantity }}</div>
+				</div>
+			</div>
+			<div><strong>€{{ (it.price * it.quantity) | number:'1.2-2' }}</strong></div>
+		</div>
+	</div>
+	<aside class="summary">
+		<h3>Payment</h3>
+		<p><strong>Total:</strong> €{{ total | number:'1.2-2' }}</p>
+		<p style="color:#666">Enter your payment details on the backend in a real app — this is a demo.</p>
+		<button class="pay-btn" (click)="confirmOrder()" [disabled]="items.length===0">Pay & Place Order</button>
+	</aside>
+</section>

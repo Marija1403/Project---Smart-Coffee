@@ -1,1 +1,21 @@
-<p>order-history works!</p>
+<section class="history">
+	<h1>Order History</h1>
+	<div *ngIf="orders.length === 0" class="empty">No previous orders</div>
+	<div class="orders-grid">
+		<div class="order-card" *ngFor="let o of orders">
+			<div class="order-head">
+				<div class="id">Order {{ o.id }}</div>
+				<div class="date">{{ o.placedAt | date:'short' }}</div>
+			</div>
+			<div class="order-body">
+				<div class="meta">Items: {{ o.items.length }}</div>
+				<ul class="mini-list">
+					<li *ngFor="let it of o.items">{{ it.name }} × {{ it.quantity }}</li>
+				</ul>
+			</div>
+			<div class="order-foot">
+				<strong>Total: €{{ o.total | number:'1.2-2' }}</strong>
+			</div>
+		</div>
+	</div>
+</section>

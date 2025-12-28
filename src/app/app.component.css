@@ -1,0 +1,10 @@
+/* Layout: sidebar + content using flexbox. The sidebar width is controlled by inline style and
+	the content is shifted by setting margin-left on the app-frame. */
+.layout { display:flex; min-height:100vh; align-items:stretch; width:100vw; }
+.layout app-sidebar { flex: 0 0 auto; align-self:stretch; }
+.app-frame { flex: 1 1 auto; display:flex; flex-direction:column; background: transparent; min-height:100vh; margin:0; }
+.content { padding: 12px; max-width: none; width:100%; margin: 0; box-sizing:border-box; background: transparent; color: #333; overflow:auto; }
+
+/* Ensure children render at the top of the content column */
+.content > * { margin-top: 0; }
+

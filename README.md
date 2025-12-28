@@ -30,30 +30,91 @@ ng generate --help
 
 To build the project run:
 
+# SmartCoffee
+
+## Project goal
+
+SmartCoffee is a small Angular demo app that lets users browse coffee products, add items to a cart, and go through a simple order flow. It's intended as a coursework/submission project that demonstrates component-based UI, services for state management, and basic testing.
+
+## Features
+
+- Browse a list of coffees with details
+- Add and remove items from a cart
+- View order summary and order history
+- Simple toast notifications for actions
+
+## Tech stack
+
+- Angular 21
+- TypeScript
+- Vitest for unit tests (configured via Angular tooling)
+
+## Project structure
+
+- `src/app` — main application code
+	- `coffee-list/` — coffee listing component
+	- `coffee-detail/` — coffee detail view
+	- `order-summary/`, `order-history/`, `payment/` — order workflow components
+	- `services/` — `coffee.service.ts`, `cart.service.ts`, `order.service.ts`
+- `src/main.ts`, `src/index.html`, `src/styles.css` — app bootstrap and global styles
+- `README.md` — this file
+
+## Install & run
+
+From the project root:
+
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open http://localhost:4200 in your browser.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+If `ng` CLI is needed globally you can install it with:
 
 ```bash
-ng test
+npm install -g @angular/cli
 ```
 
-## Running end-to-end tests
+## Tests
 
-For end-to-end (e2e) testing, run:
+Run unit tests:
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+If you have an e2e setup, run:
 
-## Additional Resources
+```bash
+npm run e2e
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## How to submit to GitHub
+
+Create a new repository on your personal GitHub account, then from this project root run:
+
+```bash
+git init
+git add .
+git commit -m "Initial commit: SmartCoffee"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/REPO_NAME.git
+git push -u origin main
+```
+
+Replace `YOUR_USERNAME` and `REPO_NAME` with your GitHub username and chosen repo name. Include the repository link when you submit the project.
+
+## Usage
+
+Open the app, select coffees from the list, view details, add to cart, and proceed to order summary. The project uses in-memory/mock data (no external API) unless configured otherwise.
+
+## Author & License
+
+Author: Your Name
+
+License: MIT
+
+---
+
+If you'd like, I can also commit this change and walk you through creating the GitHub repo and pushing (requires your authentication). 

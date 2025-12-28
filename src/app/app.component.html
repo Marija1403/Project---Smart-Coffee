@@ -1,2 +1,10 @@
-<app-coffee-list></app-coffee-list>
+<div class="layout">
+	<app-sidebar (collapsedChange)="onSidebarToggle($event)" [style.width.px]="sidebarWidth"></app-sidebar>
+	<div class="app-frame">
+		<main class="content">
+			<router-outlet></router-outlet>
+		</main>
+	</div>
+</div>
+<app-toast></app-toast>
 

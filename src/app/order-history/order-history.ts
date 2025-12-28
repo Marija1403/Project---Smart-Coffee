@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { OrderService } from '../services/order.service';
 
 @Component({
   selector: 'app-order-history',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './order-history.html',
-  styleUrl: './order-history.css',
+  styleUrls: ['./order-history.css'],
 })
 export class OrderHistory {
+  orders = [] as any[];
 
+  constructor(private ordersSvc: OrderService) {
+    this.orders = this.ordersSvc.getOrders();
+  }
 }

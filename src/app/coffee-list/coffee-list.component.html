@@ -1,26 +1,50 @@
+<header class="page-header">
+  <h1>☕ SmartCoffee</h1>
+  <div class="cart-actions">
+    <button class="cart-icon" (click)="togglePopover()" aria-label="Open cart">
+      🛒 <span class="badge" *ngIf="cartCount>0">{{ cartCount }}</span>
+    </button>
+  </div>
+</header>
+
 <section class="menu-section">
-  <h1>☕ SmartCoffee Menu</h1>
-  <div *ngFor="let coffee of coffees" class="coffee-card">
-    <h2>{{ coffee.name }}</h2>
-    <p class="description">{{ coffee.description }}</p>
-    <p class="price"><strong>Price:</strong> €{{ coffee.price }}</p>
-    <button (click)="orderCoffee(coffee)">Order</button>
+  <div class="cards">
+    <div *ngFor="let coffee of coffees" class="coffee-card">
+      <img class="coffee-image" [src]="coffee.imageUrl || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=60&auto=format&fit=crop'" alt="{{coffee.name}}" />
+      <h2>{{ coffee.name }}</h2>
+      <p class="description">{{ coffee.description }}</p>
+      <p class="price"><strong>Price:</strong> €{{ coffee.price }}</p>
+      <button (click)="addToCart(coffee)">Add to Cart</button>
+    </div>
   </div>
 </section>
 
-<hr />
-
-<section class="cart-section">
-  <h2>🛒 Orders</h2>
-  <ul class="orders-list">
-    <li *ngFor="let order of orders">
-      {{ order.name }} – €{{ order.price }} × {{ order.quantity }} = €{{ order.price * order.quantity }}
-    </li>
-  </ul>
-
-  <p class="total-price"><strong>Total:</strong> €{{ totalPrice }}</p>
-  <button (click)="clearOrders()">Clear Cart</button>
-</section>
+<div class="cart-popover" *ngIf="showPopover">
+  <div class="popover-header">
+    <strong>Your Cart</strong>
+    <button class="close" (click)="togglePopover()">✕</button>
+  </div>
+  <div class="popover-body">
+    <div *ngIf="cartItems.length===0">Cart is empty</div>
+    <ul *ngIf="cartItems.length>0" class="popover-list">
+      <li *ngFor="let it of cartItems">
+        <div class="it-row">
+          <div class="it-info">{{ it.name }}</div>
+          <div class="it-qty">
+            <button (click)="updateQty(it.id, it.quantity - 1)">-</button>
+            <span>{{ it.quantity }}</span>
+            <button (click)="updateQty(it.id, it.quantity + 1)">+</button>
+          </div>
+          <div class="it-price">€{{ (it.price * it.quantity) | number:'1.2-2' }}</div>
+          <button class="remove" (click)="removeItem(it.id)">Remove</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="popover-footer">
+    <button (click)="goToPayment()" [disabled]="cartItems.length===0">Checkout</button>
+  </div>
+</div>
 
 
 
